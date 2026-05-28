@@ -1,39 +1,38 @@
 package com.example.learningportal.controller;
 
-import com.example.learningportal.dto.AuthRequest;
-import com.example.learningportal.dto.AuthResponse;
-import com.example.learningportal.model.User;
+import com.example.learningportal.dto.request.AuthRequestDTO;
+import com.example.learningportal.dto.request.RegisterUserDTO;
+import com.example.learningportal.dto.response.ApiResponse;
+import com.example.learningportal.dto.response.AuthResponseDTO;
 import com.example.learningportal.service.AuthService;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/elearn/auth")
+@RequiredArgsConstructor
+@Tag(name = "Authentication", description = "Register and login endpoints")
 public class AuthController {
+
     private final AuthService authService;
 
-    public AuthController(AuthService authService) {
-        this.authService = authService;
-    }
-
     @PostMapping("/register")
-    @Operation(summary = "User Registration")
-    public String register(@RequestBody User user) {
-        return authService.register(user);
+    @Operation(summary = "Register a new user")
+    public ResponseEntity<ApiResponse<String>> register(@Valid @RequestBody RegisterUserDTO request) {
+        // @Valid triggers validation annotations on RegisterUserDTO
+        // If validation fails, GlobalExceptionHandler handles it automatically
+        String result = authService.register(request);
+        return ResponseEntity.ok(ApiResponse.success("Registration successful", result));
     }
 
     @PostMapping("/login")
-    public AuthResponse login(@RequestBody AuthRequest request) {
-        return authService.login(request);
+    @Operation(summary = "Login and get JWT token")
+    public ResponseEntity<ApiResponse<AuthResponseDTO>> login(@Valid @RequestBody AuthRequestDTO request) {
+        AuthResponseDTO response = authService.login(request);
+        return ResponseEntity.ok(ApiResponse.success("Login successful", response));
     }
-
-    @PutMapping("profile/update")
-    public String updateUserProfile(@RequestBody User user) {
-        return authService.updateUserProfile(user);
-    }   
-        
-    
 }

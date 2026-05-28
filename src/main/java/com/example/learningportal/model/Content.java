@@ -1,24 +1,23 @@
 package com.example.learningportal.model;
+
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "contents")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Content {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String type;  
-    private String url;  
+    private String type;
+    private String url;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "section_id")
-    @JsonBackReference  // Prevents infinite recursion
+    @JsonBackReference
     private Section section;
 }

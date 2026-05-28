@@ -9,17 +9,17 @@ import java.util.List;
 import java.util.Set;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "courses")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Course {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String title;
+
     private String description;
     private String instructor;
     private double price;
@@ -31,5 +31,4 @@ public class Course {
 
     @ManyToMany(mappedBy = "courses", fetch = FetchType.LAZY)
     private Set<User> students = new HashSet<>();
-
 }

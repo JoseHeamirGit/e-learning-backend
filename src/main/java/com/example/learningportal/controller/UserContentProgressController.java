@@ -1,7 +1,10 @@
 package com.example.learningportal.controller;
 
-import com.example.learningportal.model.UserContentProgress;
+import com.example.learningportal.dto.response.ApiResponse;
+import com.example.learningportal.dto.response.ProgressResponseDTO;
 import com.example.learningportal.service.UserContentProgressService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,31 +12,24 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/elearn/progress")
+@RequiredArgsConstructor
+@Tag(name = "Progress", description = "Track content completion progress")
 public class UserContentProgressController {
 
     private final UserContentProgressService progressService;
 
-    public UserContentProgressController(UserContentProgressService progressService) {
-        this.progressService = progressService;
-    }
-
-    // API to mark content as completed
     @PostMapping("/complete")
-    public ResponseEntity<String> markContentAsCompleted(
+    public ResponseEntity<ApiResponse<Void>> markAsCompleted(
             @RequestParam Long userId,
             @RequestParam Long contentId) {
-        
-        progressService.markContentAsCompleted(userId, contentId);
-        return ResponseEntity.ok("Content marked as completed.");
+        progressService.markAsCompleted(userId, contentId);
+        return ResponseEntity.ok(ApiResponse.success("Content marked as completed", null));
     }
 
-    // API to fetch course progress
     @GetMapping("/{userId}/{courseId}")
-    public ResponseEntity<List<UserContentProgress>> getProgress(
+    public ResponseEntity<ApiResponse<List<ProgressResponseDTO>>> getProgress(
             @PathVariable Long userId,
             @PathVariable Long courseId) {
-
-        List<UserContentProgress> progressList = progressService.getUserProgressByCourse(userId, courseId);
-        return ResponseEntity.ok(progressList);
+        return ResponseEntity.ok(ApiResponse.success("Progress fetched", progressService.getProgressByCourse(userId, courseId)));
     }
 }

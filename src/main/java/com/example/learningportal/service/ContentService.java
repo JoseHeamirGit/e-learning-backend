@@ -1,19 +1,13 @@
 package com.example.learningportal.service;
 
+import com.example.learningportal.dto.request.ContentRequestDTO;
+import com.example.learningportal.dto.response.ContentResponseDTO;
 
-import com.example.learningportal.model.Content;
-import com.example.learningportal.repository.ContentRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import java.util.List;
 
-@Service
-public class ContentService {
-
-    @Autowired
-    private ContentRepository contentRepository;
-
-    public Content addContent(Content content) {
-        return contentRepository.save(content);
-    }
+public interface ContentService {
+    ContentResponseDTO addContent(ContentRequestDTO request);
+    List<ContentResponseDTO> getContentBySection(Long sectionId);
+    ContentResponseDTO updateContent(Long id, ContentRequestDTO request);
+    void deleteContent(Long id);
 }
-

@@ -1,46 +1,46 @@
 package com.example.learningportal.controller;
 
-import com.example.learningportal.model.UserCourse;
+import com.example.learningportal.dto.response.ApiResponse;
+import com.example.learningportal.dto.response.UserCourseResponseDTO;
 import com.example.learningportal.service.UserCourseService;
-
-import org.springframework.beans.factory.annotation.Autowired;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/elearn/user-courses")
+@RequestMapping("/elearn/enrollments")
+@RequiredArgsConstructor
+@Tag(name = "Enrollments", description = "Student course enrollment")
 public class UserCourseController {
 
-    @Autowired
-    private UserCourseService userCourseService;
+    private final UserCourseService userCourseService;
 
-    // Register student to course
-    @PostMapping("/register")
-    public ResponseEntity<String> registerStudentToCourse(
-            @RequestParam Long userId, @RequestParam Long courseId) {
-        userCourseService.registerStudentToCourse(userId, courseId);
-        return ResponseEntity.ok("Student registered successfully!");
+    @PostMapping
+    public ResponseEntity<ApiResponse<Void>> enroll(
+            @RequestParam Long userId,
+            @RequestParam Long courseId) {
+        userCourseService.enrollStudent(userId, courseId);
+        return ResponseEntity.ok(ApiResponse.success("Student enrolled successfully", null));
     }
 
-    //  Get courses registered by student
     @GetMapping("/student/{userId}")
-    public List<UserCourse> getCoursesByStudent(@PathVariable Long userId) {
-        return userCourseService.getCoursesByStudent(userId);
+    public ResponseEntity<ApiResponse<List<UserCourseResponseDTO>>> getCoursesByStudent(@PathVariable Long userId) {
+        return ResponseEntity.ok(ApiResponse.success("Courses fetched", userCourseService.getCoursesByStudent(userId)));
     }
 
-    //  Get students by course with progress
     @GetMapping("/course/{courseId}")
-    public List<UserCourse> getStudentsByCourse(@PathVariable Long courseId) {
-        return userCourseService.getStudentsByCourse(courseId);
+    public ResponseEntity<ApiResponse<List<UserCourseResponseDTO>>> getStudentsByCourse(@PathVariable Long courseId) {
+        return ResponseEntity.ok(ApiResponse.success("Students fetched", userCourseService.getStudentsByCourse(courseId)));
     }
 
-    // Unenroll student from a course
-    @DeleteMapping("/unenroll/{courseId}/{studentId}")
-    public ResponseEntity<String> unenrollFromCourse(
-            @PathVariable Long courseId, @PathVariable Long studentId) {
-        userCourseService.unenrollStudentFromCourse(studentId, courseId);
-        return ResponseEntity.ok("Student unenrolled successfully!");
+    @DeleteMapping
+    public ResponseEntity<ApiResponse<Void>> unenroll(
+            @RequestParam Long userId,
+            @RequestParam Long courseId) {
+        userCourseService.unenrollStudent(userId, courseId);
+        return ResponseEntity.ok(ApiResponse.success("Student unenrolled successfully", null));
     }
 }
