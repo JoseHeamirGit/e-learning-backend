@@ -15,4 +15,5 @@ public interface CourseService {
     Page<CourseResponseDTO> getCoursesByCategory(String category, Pageable pageable);
     CourseResponseDTO updateCourse(Long id, CourseRequestDTO request);
     void deleteCourse(Long id);
+    void bookSeat(Long courseId);
 }

@@ -1,0 +1,13 @@
+.git
+.idea
+.vscode
+.mvn
+target
+uploads
+*.zip
+*.log
+Dockerfile*
+compose*.yml
+compose*.yaml
+README*
+HELP.md
