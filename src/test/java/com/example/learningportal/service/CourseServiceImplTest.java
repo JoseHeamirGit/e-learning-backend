@@ -59,7 +59,7 @@ class CourseServiceImplTest {
     @Test
     @DisplayName("getCourseById: should return DTO when course exists")
     void getCourseById_found() {
-        when(courseRepository.findById(1L)).thenReturn(Optional.of(course));
+        when(courseRepository.findWithSectionsAndContentsById(1L)).thenReturn(Optional.of(course));
 
         CourseResponseDTO result = courseService.getCourseById(1L);
 
@@ -70,7 +70,7 @@ class CourseServiceImplTest {
     @Test
     @DisplayName("getCourseById: should throw ResourceNotFoundException when not found")
     void getCourseById_notFound_throws() {
-        when(courseRepository.findById(99L)).thenReturn(Optional.empty());
+        when(courseRepository.findWithSectionsAndContentsById(99L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> courseService.getCourseById(99L))
                 .isInstanceOf(ResourceNotFoundException.class)

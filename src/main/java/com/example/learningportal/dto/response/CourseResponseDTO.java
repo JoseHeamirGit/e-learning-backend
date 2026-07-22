@@ -1,5 +1,7 @@
 package com.example.learningportal.dto.response;
 
+import java.util.List;
+
 import lombok.*;
 
 // ACTIVITY 3: Response DTO - controller returns this, not the raw entity.
@@ -12,4 +14,6 @@ public class CourseResponseDTO {
     private String instructor;
     private double price;
     private String category;
+    private Integer availableSeats;
+    private List<SectionResponseDTO> sections;
 }

@@ -81,4 +81,14 @@ public class CourseController {
         courseService.deleteCourse(id);
         return ResponseEntity.ok(ApiResponse.success("Course deleted", null));
     }
+
+    @PostMapping("/{courseId}/book-seat")
+    public ResponseEntity<ApiResponse<String>> bookSeat(
+            @PathVariable Long courseId) {
+
+        courseService.bookSeat(courseId);
+
+        return ResponseEntity.ok(ApiResponse.success("Seat booked", null));
+                
+    }
 }

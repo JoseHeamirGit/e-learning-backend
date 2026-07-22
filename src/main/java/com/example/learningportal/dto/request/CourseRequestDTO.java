@@ -23,4 +23,7 @@ public class CourseRequestDTO {
 
     @NotBlank(message = "Category is required")
     private String category;
+
+    @Min(value = 0, message = "Available seats must be 0 or greater")
+    private Integer availableSeats;
 }
